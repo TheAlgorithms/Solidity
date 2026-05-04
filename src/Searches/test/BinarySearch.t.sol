@@ -22,8 +22,15 @@ contract BinarySearchTest is Test {
     /// @dev Test `BinarySearch`
 
     function test_BinarySearch() external {
-        uint searchedIndex = bs.printResult();
-        uint expectedIndex = 9;
+        int searchedIndex = bs.printResult();
+        int expectedIndex = 9;
+        assertEq(expectedIndex, searchedIndex);
+    }
+
+    function test_BinarySearchNotFound() external {
+        bs.setValue(21);
+        int searchedIndex = bs.printResult();
+        int expectedIndex = -1;
         assertEq(expectedIndex, searchedIndex);
     }
 }
