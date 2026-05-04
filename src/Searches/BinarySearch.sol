@@ -27,22 +27,17 @@ contract BinarySearch {
     }
 
     // returns the index position of the value in the array
-    function printResult() public view returns (uint256 result) {
+    function printResult() public view returns (int256 result) {
         uint256 minimum = 0;
-        uint256 maximum = _nums.length - 1;
+        uint256 maximum = _nums.length;
 
-        while (minimum <= maximum) {
-            uint256 middle = (minimum + maximum) / 2;
+        while (minimum < maximum) {
+            uint256 middle = minimum + (maximum - minimum) / 2;
             uint256 currentElement = _nums[middle];
             if (currentElement < value) {
                 minimum = middle + 1;
-            } 
-            else if (currentElement > value) {
-                if (middle == 0) {
-                    maximum = 0;
-                } else {
-                    maximum = middle - 1;
-                }
+            } else if (currentElement > value) {
+                maximum = middle;
             } else {
                 result = int256(middle);
                 // return the index position of the value in the array
